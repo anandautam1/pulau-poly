@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f1d2a4" />
+  <title>Kampung Raid · prototype</title>
+  <meta name="description" content="Procedurally generated Javanese kampung you can ride around on a motor. Same room code = same village." />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="kampung.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "trystero": "https://cdn.jsdelivr.net/npm/trystero@0.27.0/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="info"><b>Desa <span id="seed"></span></b><br /><span id="stats"></span><br /><span id="calls"></span></div>
+    <div id="buttons">
+      <button id="new-btn" title="Generate a new village">🎲 <span>Desa baru</span></button>
+      <button id="invite-btn" title="Copy invite link">🔗 <span>Ajak</span></button>
+      <button id="mic-btn" title="Voice (V)">🎤 <span>Voice</span></button>
+      <button id="map-btn" title="Map (M)">🗺️</button>
+    </div>
+    <div id="speedo"><div id="speed">0</div><div id="surface"></div></div>
+    <ul id="players"></ul>
+    <div id="callout"></div>
+    <canvas id="minimap"></canvas>
+  </div>
+
+  <div id="map-overlay" class="hidden"><canvas id="bigmap"></canvas><p>Tap to close · same code = same desa on every phone</p></div>
+
+  <div id="joystick"><div id="knob"></div></div>
+
+  <div id="overlay">
+    <div class="card">
+      <h1>Kampung Raid</h1>
+      <p>Prototype: a Javanese kampung, generated from the room code. Ride around, find the landmarks.</p>
+      <div class="fields">
+        <label>Nama <input id="name-input" maxlength="16" autocomplete="off" /></label>
+        <label>Kode desa <span class="row"><input id="seed-input" maxlength="32" autocomplete="off" /><button id="dice-btn" type="button" title="Random">🎲</button></span></label>
+      </div>
+      <button id="start" disabled>Loading…</button>
+      <p class="small">Same code = same village on every device. Share the link to ride together.</p>
+      <p class="credit"><a href="../">← Pulau Poly</a></p>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

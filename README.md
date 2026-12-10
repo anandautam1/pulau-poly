@@ -13,6 +13,14 @@ It's plain HTML and JavaScript using [three.js](https://threejs.org) and [Tryste
 - Caveats: a few strict networks (some corporate or school Wi-Fi, some mobile carriers) block direct P2P. Those players need a TURN relay, which can be added later in `net.js` (`turnConfig`). Mic access needs HTTPS, which GitHub Pages provides.
 - Testing alone? Open the link in two tabs or on your phone and your laptop.
 
+## 🛵 Kampung Raid (prototype) at `/kampung/`
+A Javanese kampung generated from the room code: river, two kampung, bridges/ford, masjid, lapangan, pos ronda, warung, gapura, gang, houses, tiang listrik + kabel, jemuran, motor, pohon pisang, gerobak bakso, polisi tidur (they launch you), 17-an bunting, spanduk sunatan.
+- **The seed is the room code.** Every phone generates the exact same desa, so only rider positions go over the network.
+- `kampung/gen.js`: the generator (pure data, about 50 ms). `kampung/build.js`: instanced meshes (~30 draw calls for the whole village). `kampung/game.js`: motor physics, camera, minimap, callouts, P2P.
+- Controls: WASD/arrows to steer and gas · Space to brake · M for the map · R to get back on the road · V for voice. On phones: the joystick (up = gas).
+- 🎲 *Desa baru* rolls a new village. Share the link to ride the same one together.
+- When the Blender kit is ready: swap the unit shapes in `build.js` (e.g. the hip roof → `limasan_roof.glb`) for instanced kit pieces.
+
 ## Play locally
 ```bash
 python3 -m http.server 8000
