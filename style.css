@@ -1,0 +1,72 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #9fd6ff;
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif; color: #fff; }
+canvas#game { display: block; width: 100%; height: 100%; touch-action: none; }
+.hidden { display: none !important; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#title-small { position: absolute; top: 16px; left: 20px; font-weight: 800; font-size: 20px; text-shadow: 0 2px 8px #0005; }
+#score { position: absolute; top: 14px; right: 20px; font-weight: 800; font-size: 22px;
+  background: #0004; padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px); }
+#hint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); font-size: 13px;
+  background: #0003; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+body.showcase #hud > :not(#buttons) { display: none; }
+
+#overlay { position: fixed; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, #fff3 0, #0004 70%); backdrop-filter: blur(3px); }
+.card { text-align: center; padding: 36px 44px; border-radius: 24px; background: #ffffff22;
+  border: 1px solid #fff5; box-shadow: 0 20px 60px #0003; max-width: 90vw; }
+.card h1 { font-size: clamp(40px, 8vw, 72px); font-weight: 900; letter-spacing: -1px; text-shadow: 0 4px 20px #0004; }
+.card p { margin: 8px 0 22px; opacity: .95; }
+.card .credit { margin: 18px 0 0; font-size: 13px; opacity: .85; }
+.card a { color: #fff; }
+#start { font: inherit; font-weight: 800; font-size: 18px; padding: 12px 34px; border: 0; border-radius: 999px;
+  background: #fff; color: #2a6db0; cursor: pointer; box-shadow: 0 6px 0 #0002; transition: transform .1s; }
+#start:hover { transform: translateY(-2px); }
+#start:disabled { opacity: .6; cursor: wait; }
+
+#toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #000a; padding: 8px 16px;
+  border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#toast.show { opacity: 1; }
+#drop-hint { position: fixed; inset: 0; display: none; place-items: center; font-size: 24px;
+  background: #2a6db0cc; border: 4px dashed #fff; pointer-events: none; }
+body.dragging #drop-hint { display: grid; }
+
+#joystick, #jump-btn { display: none; }
+@media (pointer: coarse) {
+  #hint { display: none; }
+  #joystick { display: block; position: fixed; left: 28px; bottom: 28px; width: 120px; height: 120px;
+    border-radius: 50%; background: #fff3; border: 2px solid #fff6; touch-action: none; }
+  #knob { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: #fffc; }
+  #jump-btn { display: block; position: fixed; right: 28px; bottom: 40px; width: 72px; height: 72px; border-radius: 50%;
+    border: 2px solid #fff6; background: #fff3; color: #fff; font-size: 30px; touch-action: none; }
+  body.showcase #joystick, body.showcase #jump-btn { display: none; }
+}
+
+/* ── Multiplayer UI ── */
+.fields { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.fields label { display: flex; flex-direction: column; text-align: left; font-size: 12px; font-weight: 700; gap: 4px; }
+.fields input { font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 10px; border: 0; width: 170px; color: #234; }
+.card .small { font-size: 13px; margin: 14px 0 0; opacity: .85; }
+#players { position: absolute; top: 56px; right: 20px; list-style: none; text-align: right; font-size: 14px; font-weight: 700; }
+#players li { margin-bottom: 4px; text-shadow: 0 1px 4px #0008; }
+#buttons { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: auto; }
+#buttons button { font: inherit; font-weight: 700; font-size: 14px; color: #fff; background: #0005; border: 1px solid #fff4;
+  border-radius: 999px; padding: 7px 12px; cursor: pointer; backdrop-filter: blur(6px); }
+#buttons button.on { background: #2fbf71cc; }
+#buttons button.muted { background: #d9534fcc; }
+#chat-log { position: absolute; left: 20px; bottom: 56px; list-style: none; font-size: 14px; max-width: min(420px, 60vw); }
+#chat-log li { background: #0005; padding: 4px 10px; border-radius: 8px; margin-top: 4px; transition: opacity 1s; }
+#chat-log li.fade { opacity: 0; }
+#chat-form { position: absolute; left: 20px; bottom: 16px; pointer-events: auto; }
+#chat-input { font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 10px; border: 0; width: min(420px, 70vw); }
+@media (max-width: 640px) {
+  #title-small { display: none; }
+  #buttons { left: 12px; transform: none; top: 12px; }
+  #buttons button span { display: none; }
+  #score { top: 12px; right: 12px; font-size: 18px; }
+  #players { top: 52px; right: 12px; font-size: 12px; }
+  #chat-log { bottom: 170px; left: 12px; }
+  #chat-form { bottom: auto; top: 60px; left: 12px; }
+}
+@media (pointer: coarse) { #joystick { bottom: calc(28px + env(safe-area-inset-bottom)); } #jump-btn { bottom: calc(40px + env(safe-area-inset-bottom)); } }

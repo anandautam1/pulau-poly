@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#9fd6ff" />
+  <title>Pulau Poly</title>
+  <meta name="description" content="A playable multiplayer 3D portfolio. Models made in Blender. No accounts, just share the link." />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "trystero": "https://cdn.jsdelivr.net/npm/trystero@0.27.0/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="title-small"></div>
+    <div id="score"></div>
+    <ul id="players"></ul>
+    <div id="buttons">
+      <button id="mic-btn" title="Voice chat (V)">🎤 <span>Join voice</span></button>
+      <button id="invite-btn" title="Copy invite link">🔗 <span>Invite</span></button>
+      <button id="chat-btn" title="Chat (Enter)">💬</button>
+      <button id="cam-btn" title="Showcase camera (F)">🎥</button>
+    </div>
+    <ul id="chat-log"></ul>
+    <form id="chat-form" class="hidden"><input id="chat-input" maxlength="200" autocomplete="off" placeholder="Say something… (Esc to cancel)" /></form>
+    <div id="hint">WASD: move · Shift: run · Space: jump · drag: look · Enter: chat · V: voice · F: showcase · drop a .glb to share your model</div>
+  </div>
+
+  <div id="joystick"><div id="knob"></div></div>
+  <button id="jump-btn" aria-label="Jump">⤒</button>
+
+  <div id="overlay">
+    <div class="card">
+      <h1 id="title"></h1>
+      <p id="tagline"></p>
+      <div class="fields">
+        <label>Name <input id="name-input" maxlength="16" autocomplete="off" /></label>
+        <label>Room <input id="room-input" maxlength="32" autocomplete="off" /></label>
+      </div>
+      <button id="start" disabled>Loading…</button>
+      <p class="small">Same room = same world. Share the link and play together. No accounts.</p>
+      <p class="credit">Models by <a id="artist" target="_blank" rel="noopener"></a></p>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="drop-hint">Drop .glb: <b>your avatar</b> &nbsp;·&nbsp; hold <b>Shift</b>: place as prop</div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
